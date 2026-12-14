@@ -2,8 +2,8 @@
 
 Laboratorio de onboarding y offboarding con Keycloak, un portal Flask y un script de altas, cambios y bajas. Proyecto de Ciberseguridad II (UTP).
 
-# Si ya tienes el archivo **.ova** del OneDrive compartido, omite este readme y lee este otro:
-[Ir a la segunda guía](./keycloak/README.md)
+## Si ya tienes el archivo **.ova** del OneDrive compartido, omite este readme y lee este otro:
+## [Ir a la segunda guía](./keycloak/README.md)
 
 ```
 keycloak/       configuración del realm istmo
