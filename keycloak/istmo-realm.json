@@ -1,0 +1,194 @@
+{
+  "realm": "istmo",
+  "displayName": "Istmo Labs",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "es",
+    "en"
+  ],
+  "defaultLocale": "es",
+  "passwordPolicy": "length(12) and upperCase(1) and digits(1) and specialChars(1) and notUsername and passwordHistory(3) and forceExpiredPasswordChange(90)",
+  "bruteForceProtected": true,
+  "failureFactor": 3,
+  "waitIncrementSeconds": 60,
+  "maxFailureWaitSeconds": 900,
+  "permanentLockout": false,
+  "eventsEnabled": true,
+  "eventsListeners": [
+    "jboss-logging"
+  ],
+  "adminEventsEnabled": true,
+  "adminEventsDetailsEnabled": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "dev",
+        "description": "Desarrollador: repositorios y despliegues"
+      },
+      {
+        "name": "admin-ti",
+        "description": "Administrador de TI: gestiona infraestructura y sistemas"
+      },
+      {
+        "name": "rrhh",
+        "description": "Recursos Humanos: acceso a datos de personal"
+      },
+      {
+        "name": "finanzas",
+        "description": "Finanzas: acceso a información contable y de pagos"
+      },
+      {
+        "name": "ventas",
+        "description": "Ventas: acceso a clientes y oportunidades comerciales"
+      },
+      {
+        "name": "contratista",
+        "description": "Personal externo con acceso limitado a lo necesario"
+      },
+      {
+        "name": "auditor",
+        "description": "Auditor: consulta registros de acceso sin modificar nada"
+      },
+      {
+        "name": "cau",
+        "description": "Centro de Atención al Usuario: gestiona solicitudes de acceso y restablece contraseñas"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Desarrollo",
+      "path": "/Desarrollo",
+      "realmRoles": [
+        "dev"
+      ]
+    },
+    {
+      "name": "TI",
+      "path": "/TI",
+      "realmRoles": [
+        "admin-ti"
+      ]
+    },
+    {
+      "name": "RRHH",
+      "path": "/RRHH",
+      "realmRoles": [
+        "rrhh"
+      ]
+    },
+    {
+      "name": "Finanzas",
+      "path": "/Finanzas",
+      "realmRoles": [
+        "finanzas"
+      ]
+    },
+    {
+      "name": "Ventas",
+      "path": "/Ventas",
+      "realmRoles": [
+        "ventas"
+      ]
+    },
+    {
+      "name": "Contratistas",
+      "path": "/Contratistas",
+      "realmRoles": [
+        "contratista"
+      ]
+    },
+    {
+      "name": "Auditores",
+      "path": "/Auditores",
+      "realmRoles": [
+        "auditor"
+      ]
+    },
+    {
+      "name": "Soporte",
+      "path": "/Soporte",
+      "realmRoles": [
+        "cau"
+      ]
+    }
+  ],
+  "requiredActions": [
+    {
+      "alias": "CONFIGURE_TOTP",
+      "name": "Configure OTP",
+      "providerId": "CONFIGURE_TOTP",
+      "enabled": true,
+      "defaultAction": true,
+      "priority": 10
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "portal-istmo",
+      "name": "Portal del empleado",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "publicClient": false,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:5000/*",
+        "http://127.0.0.1:5000/*",
+	"http://www.istmolabs.local/*",
+	"http://istmolabs.local/*"
+      ],
+      "webOrigins": [
+        "+"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "+"
+      },
+      "protocolMappers": [
+        {
+          "name": "groups",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-group-membership-mapper",
+          "config": {
+            "claim.name": "groups",
+            "full.path": "false",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "script-provisioner",
+      "name": "Script de altas y bajas",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true
+    }
+  ],
+  "users": [
+    {
+      "username": "service-account-script-provisioner",
+      "enabled": true,
+      "serviceAccountClientId": "script-provisioner",
+      "clientRoles": {
+        "realm-management": [
+          "view-users",
+          "manage-users",
+          "query-groups"
+        ]
+      }
+    }
+  ]
+}

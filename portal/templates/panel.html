@@ -1,0 +1,7 @@
+{% extends "shell.html" %}{% block t %}Panel{% endblock %}
+{% block main %}
+<h1>{{ 'Buenos días' if hora < 12 else ('Buenas tardes' if hora < 19 else 'Buenas noches') }}, {{ s.nombre.split()[0] }}</h1>
+<p class="sub">{% if s.grupos %}Área: {{ s.grupos|join(', ') }}. {% endif %}Estos son los módulos a los que tu cuenta tiene acceso.</p>
+{% if nav %}<div class="grid">{% for m in nav %}<a class="mod" href="{{ url_for('modulo', slug=m.slug) }}"><h2>{{ m.titulo }}</h2><p>{{ m.desc }}</p></a>{% endfor %}</div>
+{% else %}<p class="vacio">Tu cuenta aún no tiene roles asignados. Pide a Soporte que te agregue a tu área.</p>{% endif %}
+{% endblock %}

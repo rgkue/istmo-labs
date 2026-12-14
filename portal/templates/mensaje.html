@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block t %}{{ titulo }}{% endblock %}
+{% block body %}<main class="centro"><div class="marca">{% include "_logo.html" %}<span>Istmo Labs</span></div>
+<h1>{{ titulo }}</h1><p>{{ texto }}</p>
+{% if entrar %}<a class="btn" href="{{ url_for('login') }}">Volver a entrar</a>{% else %}<a class="btn" href="{{ url_for('panel') }}">Ir al panel</a>{% endif %}</main>{% endblock %}

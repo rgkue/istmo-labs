@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block body %}<div class="shell">
+<nav class="lado"><div class="marca">{% include "_logo.html" %}<span>Istmo Labs</span></div>
+  <a href="{{ url_for('panel') }}" class="{{ 'on' if request.endpoint=='panel' }}">Panel</a>
+  {% for m in nav %}<a href="{{ url_for('modulo', slug=m.slug) }}" class="{{ 'on' if request.path.endswith('/'+m.slug) }}">{{ m.titulo }}</a>{% endfor %}
+</nav>
+<div class="cuerpo">
+<header class="top"><a href="{{ url_for('sesion') }}" class="yo"><span class="ini">{{ s.nombre[:1] }}</span>{{ s.nombre }}</a><a href="{{ url_for('logout') }}" class="salir">Cerrar sesión</a></header>
+<main>{% block main %}{% endblock %}</main></div></div>{% endblock %}

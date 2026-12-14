@@ -1,0 +1,9 @@
+usuario,nombre,apellido,correo,grupo,estado
+ana,Ana,Torres,ana@istmolabs.example,Desarrollo,activo
+luis,Luis,Barría,luis@istmolabs.example,Finanzas,activo
+marta,Marta,Quintero,marta@istmolabs.example,RRHH,activo
+carlos,Carlos,Samaniego,carlos@istmolabs.example,Ventas,activo
+sofia,Sofía,Pinzón,sofia@istmolabs.example,TI,activo
+diego,Diego,Ábrego,diego@istmolabs.example,Contratistas,activo
+valeria,Valeria,Cedeño,valeria@istmolabs.example,Auditores,activo
+jose,José,Miranda,jose@istmolabs.example,Soporte,activo

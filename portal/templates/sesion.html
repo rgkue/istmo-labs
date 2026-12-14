@@ -1,0 +1,7 @@
+{% extends "shell.html" %}{% block t %}Mi sesión{% endblock %}
+{% block main %}<h1>Mi sesión</h1><p class="sub">Lo que Keycloak le dijo a este portal sobre ti.</p>
+<div class="tabla"><table><tbody>
+<tr><th>Usuario</th><td>{{ s.usuario }}</td></tr><tr><th>Correo</th><td>{{ s.email }}</td></tr>
+<tr><th>Roles</th><td>{{ s.roles|join(', ') or 'ninguno' }}</td></tr><tr><th>Grupos</th><td>{{ s.grupos|join(', ') or 'ninguno' }}</td></tr>
+<tr><th>Sesión iniciada</th><td>{{ desde }}</td></tr><tr><th>Revalidación</th><td>Cada {{ revalidar }} s con Keycloak: si cambian tus grupos o te dan de baja, este portal se entera.</td></tr>
+</tbody></table></div>{% endblock %}

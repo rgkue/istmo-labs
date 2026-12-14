@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block t %}Acceso{% endblock %}
+{% block body %}<main class="landing">
+<section class="landing-txt">
+  <div class="marca">{% include "_logo.html" %}<span>Istmo Labs</span></div>
+  <h1>Un solo acceso a todo lo que necesitas para trabajar</h1>
+  <p>Entra con tu cuenta de Istmo Labs. Verás solo los módulos de tu área, y tu acceso se cierra el mismo día que dejas la empresa.</p>
+  <a class="btn" href="{{ url_for('login') }}">Entrar con Istmo ID</a>
+  <p class="nota">Te pediremos tu contraseña y un código de verificación.</p>
+</section>
+<aside class="landing-lado"><div><strong>300</strong> personas en el equipo</div><div><strong>50</strong> contratistas con acceso limitado</div><div><strong>8</strong> áreas, cada una con sus permisos</div></aside>
+</main>{% endblock %}
